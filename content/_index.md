@@ -5,9 +5,7 @@ photo = "hero"
 
 # Software, made in Queenstown.
 
-Hi! I'm Lewin. I build software to solve business problems: apps, websites, whatever you need.
-I've spent over ten years building and automating systems for government departments and large
-companies.
+You need software. I build software.
 
 You don't need to know what to ask for. Bring me your problem and we'll work it out from there.
 
