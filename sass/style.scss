@@ -9,7 +9,11 @@ $text-soft: rgba(255, 255, 255, 0.78);
 $rule: rgba(255, 255, 255, 0.18);
 $surface: rgba(255, 255, 255, 0.07);
 $button-text: #10232b;
-$button-hover: #f0e6d6;
+// Fern green. The one accent colour: buttons, underlines, hover states.
+$accent: #9ccb86;
+$accent-hover: #b7dba5;
+// Speed and easing shared by all the hover effects
+$ease: 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 $serif: "Fraunces", Georgia, serif;
 $sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 // Extra shade over the left of every background photo, where the text sits.
@@ -63,9 +67,29 @@ body {
   padding: 0 $gutter;
 }
 
+::selection {
+  background: $accent;
+  color: $button-text;
+  text-shadow: none;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;
+  text-decoration-color: $accent;
+  text-decoration-thickness: 1.5px;
+  transition: color $ease;
+}
+
+main a:not(.button):hover {
+  color: $accent;
+}
+
+// Keyboard focus ring
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 h1,
@@ -76,12 +100,33 @@ h3 {
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 h1 {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   letter-spacing: -0.02em;
   margin: 0 0 0.6em;
+
+  // Short green bar above every page heading
+  &::before {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin-bottom: 1.4rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, $accent, $accent-hover);
+    transform-origin: left;
+    // Draws in from the left when the page loads
+    animation: draw 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 p {
@@ -93,8 +138,8 @@ p {
   margin-top: 0.5rem;
   padding: 0.75rem 1.4rem;
   border: 0;
-  border-radius: 4px;
-  background: $text;
+  border-radius: 6px;
+  background: $accent;
   color: $button-text;
   font: inherit;
   font-size: 1rem;
@@ -102,9 +147,56 @@ p {
   text-decoration: none;
   text-shadow: none;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 18px rgba($accent, 0.25);
+  transition:
+    background $ease,
+    transform $ease,
+    box-shadow $ease;
+
+  // Arrow that slides to the right on hover
+  &::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 0.5em;
+    transition: transform $ease;
+  }
+
+  // Glint of light that sweeps across on hover
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0)
+    );
+    transform: skewX(-20deg);
+  }
+
+  &:hover::before {
+    left: 130%;
+    transition: left 0.6s ease;
+  }
 
   &:hover {
-    background: $button-hover;
+    background: $accent-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 26px rgba($accent, 0.4);
+
+    &::after {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: none;
   }
 }
 
@@ -132,6 +224,15 @@ p {
 .brand-mark {
   width: 4.6rem;
   height: auto;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color $ease;
+}
+
+// The fox runs forward a little and turns green when you point at it
+.brand:hover .brand-mark {
+  transform: translateX(6px);
+  color: $accent;
 }
 
 .site-nav {
@@ -140,13 +241,34 @@ p {
   gap: 0.25rem 1.5rem;
 
   a {
+    position: relative;
+    padding: 0.2rem 0;
     text-decoration: none;
     opacity: 0.85;
+    transition: opacity $ease;
+
+    // Orange underline that draws in from the left
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 1px;
+      background: $accent;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $ease;
+    }
 
     &:hover,
     &[aria-current="page"] {
       opacity: 1;
-      text-decoration: underline;
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 }
@@ -162,9 +284,15 @@ p {
   a {
     display: block;
     opacity: 0.85;
+    transition:
+      opacity $ease,
+      color $ease,
+      transform $ease;
 
     &:hover {
       opacity: 1;
+      color: $accent;
+      transform: translateY(-2px);
     }
   }
 
@@ -182,7 +310,9 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 1rem;
-  padding: 2rem 0 1.5rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid $rule;
   font-size: 0.85rem;
   opacity: 0.75;
 
@@ -215,6 +345,17 @@ p {
 
 .landing {
   background: transparent;
+}
+
+// The photo starts slightly zoomed in and slowly settles back as you arrive
+.landing::before {
+  animation: settle 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
 }
 
 .photo-hero {
@@ -287,6 +428,25 @@ p {
 @media (min-width: 900px) and (min-height: 620px) {
   .landing-main {
     padding-top: 4rem;
+  }
+}
+
+// The landing text rises into place when the page loads, one block after
+// another
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.landing-main > * {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @for $i from 2 through 5 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.09}s;
+    }
   }
 }
 
@@ -372,7 +532,7 @@ p {
   blockquote {
     margin: 1.5rem 0;
     padding-left: 1rem;
-    border-left: 3px solid $rule;
+    border-left: 3px solid $accent;
     color: $text-soft;
   }
 
@@ -387,7 +547,8 @@ p {
   // Zola's syntax highlighter sets the background colour inline
   pre {
     padding: 1rem;
-    border-radius: 4px;
+    border: 1px solid $rule;
+    border-radius: 8px;
     overflow-x: auto;
     font-size: 0.9rem;
     line-height: 1.5;
@@ -424,6 +585,15 @@ p {
   color: $text-soft;
 }
 
+// Dates in small spaced capitals
+.post-meta,
+.post-list time {
+  font-size: 0.8rem !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .post-list {
   list-style: none;
   padding: 0 !important;
@@ -439,14 +609,27 @@ p {
     font-size: 1.35rem;
     text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
+    // Arrow that appears and slides in on hover
+    &::after {
+      content: "\2192";
+      display: inline-block;
+      margin-left: 0.4em;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity $ease,
+        transform $ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      transform: none;
     }
   }
 
   time {
     display: block;
-    font-size: 0.9rem;
+    margin-top: 0.2rem;
     color: $text-soft;
   }
 
@@ -484,6 +667,33 @@ p {
     height: auto;
     border: 1px solid $rule;
     border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    transition:
+      transform $ease,
+      border-color $ease,
+      box-shadow $ease;
+  }
+
+  // Screenshots lift slightly when you point at them
+  a:hover img {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: $accent;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  // Every second one tilts the other way
+  a:nth-child(even):hover img {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+// Screenshots fade up as they scroll into view. Browsers that don't support
+// this yet just show them as normal.
+@supports (animation-timeline: view()) {
+  .gallery a {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
   }
 }
 
@@ -510,6 +720,17 @@ p {
   .photo-credit {
     position: static;
     padding-bottom: 1rem;
+  }
+}
+
+// --- Reduced motion: for people who've asked their device for less animation ---
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -551,6 +772,10 @@ p {
     table td {
       border-color: #000;
     }
+  }
+
+  h1::before {
+    display: none;
   }
 
   h2,
