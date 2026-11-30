@@ -3,7 +3,7 @@ title = "Website portfolio"
 description = "Websites I've built in Queenstown, New Zealand."
 
 [extra]
-photo = "lakeside"
+photo = "summit"
 tab = "Websites"
 wide_gallery = true
 +++

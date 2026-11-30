@@ -358,51 +358,36 @@ p {
   }
 }
 
-.photo-hero {
-  --photo: url("/img/hero-1200.webp");
-  --photo-pos: center 30%;
-}
-.photo-lake {
-  --photo: url("/img/lake-1200.webp");
-}
-.photo-paragliders {
-  --photo: url("/img/paragliders-1200.webp");
-}
-.photo-autumn {
-  --photo: url("/img/autumn-1200.webp");
-  --photo-pos: center 40%;
-}
-.photo-lookout {
-  --photo: url("/img/lookout-1200.webp");
-}
-.photo-lakeside {
-  --photo: url("/img/lakeside-1200.webp");
-}
-@media (min-width: 1201px) {
-  .photo-autumn {
-    --photo: url("/img/autumn-1800.webp");
-  }
-  .photo-lakeside {
-    --photo: url("/img/lakeside-2000.webp");
-  }
-  .photo-lookout {
-    --photo: url("/img/lookout-2000.webp");
-  }
-  .photo-hero {
-    --photo: url("/img/hero-2000.webp");
-  }
-  .photo-lake {
-    --photo: url("/img/lake-1800.webp");
-  }
-  .photo-paragliders {
-    --photo: url("/img/paragliders-2000.webp");
+// One class per background photo. All are my own photos; the files are
+// static/img/<name>-1200.webp and <name>-2000.webp.
+$photos: hero, lake, snow, dusk, summit, valley;
+
+@each $name in $photos {
+  .photo-#{$name} {
+    --photo: url("/img/#{$name}-1200.webp");
   }
 }
 
-// Push the text into the lower half of the screen
+@media (min-width: 1201px) {
+  @each $name in $photos {
+    .photo-#{$name} {
+      --photo: url("/img/#{$name}-2000.webp");
+    }
+  }
+}
+
+// Which part of a photo to keep in view when the screen crops it
+.photo-hero {
+  --photo-pos: 25% 65%;
+}
+.photo-snow {
+  --photo-pos: 30% center;
+}
+
+// Push the text to the bottom of the screen, just above the footer
 .landing-main {
   margin-top: auto;
-  padding-top: 30svh;
+  padding-top: 4rem;
   max-width: 38rem;
 
   p,
@@ -425,9 +410,29 @@ p {
   opacity: 0.6;
 }
 
-@media (min-width: 900px) and (min-height: 620px) {
+// Phones and other small screens: the header and the text fill exactly one
+// screen, with the text and button sitting at the bottom of it. The footer is
+// below, a scroll away.
+@media not all and (min-width: 900px) and (min-height: 620px) {
+  .landing .site-header {
+    position: absolute;
+    top: 0;
+    left: $gutter;
+    right: $gutter;
+  }
+
   .landing-main {
-    padding-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    margin-top: 0;
+    // Top padding keeps the text clear of the header when the screen is short
+    padding: 8rem 0 1.75rem;
+  }
+
+  .landing .site-footer {
+    margin-top: 0;
   }
 }
 
@@ -771,6 +776,16 @@ p {
 // --- Small screens ------------------------------------------------------------
 
 @media (max-width: 700px) {
+  // Two header rows instead of three: logo and icons on top, menu underneath
+  .site-header .social {
+    order: 2;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
+
   .photo-credit {
     position: static;
     padding-bottom: 1rem;

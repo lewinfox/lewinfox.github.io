@@ -6,8 +6,7 @@
 
 {% block photo_credit %}
 {% set photo_key = section.extra.photo | default(value=config.extra.reading_photo) %}
-{% set photo = config.extra.photos[photo_key] %}
-<p class="photo-credit">Photo: <a href="{{ photo.url }}">{{ photo.credit }}</a></p>
+{% include "partials/photo-credit.html" %}
 {% endblock photo_credit %}
 
 {% block content %}

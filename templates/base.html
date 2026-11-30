@@ -65,8 +65,8 @@
         {% include "partials/social.html" %}
     </footer>
     {% block photo_credit %}
-    {% set photo = config.extra.photos[config.extra.reading_photo] %}
-    <p class="photo-credit">Photo: <a href="{{ photo.url }}">{{ photo.credit }}</a></p>
+    {% set photo_key = config.extra.reading_photo %}
+    {% include "partials/photo-credit.html" %}
     {% endblock photo_credit %}
 </body>
 

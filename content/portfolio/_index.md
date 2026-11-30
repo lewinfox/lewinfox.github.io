@@ -1,9 +1,9 @@
 +++
 title = "Portfolio"
-description = "A selection of my favourite side projects"
+description = "Examples of my work"
 
 [extra]
-photo = "lakeside"
+photo = "summit"
 tab = "Apps"
 +++
 
