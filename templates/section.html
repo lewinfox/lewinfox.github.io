@@ -11,8 +11,26 @@
 {% endblock photo_credit %}
 
 {% block content %}
-<main class="reading-main">
-    <h1>{{ section.title }}</h1>
+{# Portfolio tabs: the Portfolio page and each folder inside content/portfolio/
+   that sets `[extra] tab = "..."` gets a tab. Each tab is its own page. #}
+{% set heading = section.title %}
+{% if section.extra.tab %}
+    {% set tab_root = get_section(path="portfolio/_index.md") %}
+    {% set heading = tab_root.title %}
+{% endif %}
+<main class="reading-main{% if section.extra.wide_gallery %} wide-shots{% endif %}">
+    <h1>{{ heading }}</h1>
+    {% if section.extra.tab %}
+    <nav class="tabs" aria-label="Portfolio sections">
+        <a href="{{ tab_root.permalink | safe }}" {% if section.path == tab_root.path %}aria-current="page" {% endif %}>{{ tab_root.extra.tab }}</a>
+        {% for sub_path in tab_root.subsections %}
+        {% set sub = get_section(path=sub_path) %}
+        {% if sub.extra.tab %}
+        <a href="{{ sub.permalink | safe }}" {% if section.path == sub.path %}aria-current="page" {% endif %}>{{ sub.extra.tab }}</a>
+        {% endif %}
+        {% endfor %}
+    </nav>
+    {% endif %}
     {% if section.description %}
     <p class="lede">{{ section.description }}</p>
     {% endif %}

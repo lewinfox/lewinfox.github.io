@@ -647,6 +647,49 @@ p {
   border-top: 1px solid $rule;
 }
 
+// --- Portfolio tabs: Apps / Websites -------------------------------------------
+
+// Each tab is a link to its own page; the current one is underlined in green.
+.tabs {
+  display: flex;
+  gap: 2rem;
+  margin: 0 0 1.75rem;
+  border-bottom: 1px solid $rule;
+
+  a {
+    position: relative;
+    padding: 0.5rem 0;
+    font-family: $serif;
+    font-size: 1.25rem;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity $ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: $accent;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $ease;
+    }
+
+    &:hover,
+    &[aria-current="page"] {
+      opacity: 1;
+      color: inherit;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
 // --- Portfolio gallery: a row of phone screenshots -----------------------------
 
 // All the screenshots show at once, in one row that extends to the right of
@@ -694,6 +737,17 @@ p {
     animation: rise linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 35%;
+  }
+}
+
+// Website screenshots are wide rather than tall, so three to a row
+.wide-shots .gallery {
+  grid-template-columns: repeat(3, minmax(0, 24rem));
+}
+
+@media (max-width: 700px) {
+  .wide-shots .gallery a {
+    width: 80vw !important;
   }
 }
 

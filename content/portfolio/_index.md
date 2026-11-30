@@ -4,6 +4,7 @@ description = "A selection of my favourite side projects"
 
 [extra]
 photo = "lakeside"
+tab = "Apps"
 +++
 
 ## Cloudbase

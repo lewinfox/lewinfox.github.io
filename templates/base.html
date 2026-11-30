@@ -51,7 +51,7 @@
         </a>
         <nav class="site-nav">
             {% for item in config.extra.menu_items %}
-            <a href="{{ get_url(path=item.url, trailing_slash=true) }}" {% if here==item.url %}aria-current="page" {% endif %}>{{ item.name }}</a>
+            <a href="{{ get_url(path=item.url, trailing_slash=true) }}" {% if here is starting_with(pat=item.url) %}aria-current="page" {% endif %}>{{ item.name }}</a>
             {% endfor %}
         </nav>
         {% include "partials/social.html" %}
