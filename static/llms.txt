@@ -16,6 +16,7 @@ Contact: lewin.a.f@gmail.com
 - [Home](https://lewinfox.com/): overview
 - [Services](https://lewinfox.com/services/): what I build
 - [Portfolio](https://lewinfox.com/portfolio/): apps I've built, including Cloudbase (a flight instrument for paragliders) and Needle (a car diagnostics app)
+- [Website portfolio](https://lewinfox.com/portfolio/websites/): websites I've built, including G-Rated Threads (an online shop for handmade crochet clothing)
 - [About](https://lewinfox.com/about/): background
 - [Blog](https://lewinfox.com/blog/): technical posts ([Atom feed](https://lewinfox.com/atom.xml))
 
