@@ -9,6 +9,12 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time, in order. A running deploy is never cancelled; if
+# several merges queue up, only the newest waiting one runs after it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
