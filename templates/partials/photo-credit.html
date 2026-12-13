@@ -1,0 +1,7 @@
+{# "Photo: name" link in the corner, shown only when the photo named by
+   `photo_key` has an entry under [extra.photos] in config.toml. My own photos
+   have no entry, so nothing is shown. #}
+{% if photo_key in config.extra.photos %}
+{% set photo = config.extra.photos[photo_key] %}
+<p class="photo-credit">Photo: <a href="{{ photo.url }}">{{ photo.credit }}</a></p>
+{% endif %}

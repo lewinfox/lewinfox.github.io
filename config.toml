@@ -52,30 +52,13 @@ menu_items = [
 
 # Background photos. A landing page picks one with `[extra] photo = "lake"` in
 # its front matter; the blog uses `reading_photo` (other pages on the plain
-# layout can override it the same way); the 404 page uses "lookout".
-# Files live in static/img/, and each needs a .photo-<name> class in style.scss.
-reading_photo = "autumn"
+# layout can override it the same way); the 404 page uses "valley".
+# Files live in static/img/, and each needs adding to $photos in style.scss.
+reading_photo = "dusk"
 
-[extra.photos.autumn]
-credit = "Joel Staveley"
-url = "https://unsplash.com/photos/aAO4Kw-RD1c"
-
-[extra.photos.lakeside]
-credit = "ling hua"
-url = "https://unsplash.com/photos/DXjYFXgIpls"
-
-[extra.photos.lookout]
-credit = "Sébastien Goldberg"
-url = "https://unsplash.com/photos/k6ngIyjAfd8"
-
-[extra.photos.hero]
-credit = "Stephen Gong"
-url = "https://unsplash.com/photos/snow-capped-mountains-overlook-a-coastal-town-at-dusk-mgook43bEVw"
-
-[extra.photos.lake]
-credit = "Hayley Shen"
-url = "https://unsplash.com/photos/a-body-of-water-surrounded-by-mountains-and-trees-9dsSywWpv54"
-
-[extra.photos.paragliders]
-credit = "Yogendra Negi"
-url = "https://unsplash.com/photos/mRRM50kpIZY"
+# The photos are my own, so they need no credit. To use someone else's photo,
+# add a table like this and a "Photo: name" link appears in the corner:
+#   [extra.photos.lake]
+#   credit = "Photographer's name"
+#   url = "https://..."
+[extra.photos]
