@@ -7,7 +7,7 @@
 - Hosting and maintenance once things are live.
 - Over ten years in software and data, in finance, government and logistics, in New Zealand and the UK.
 - Happy to meet in person in the Queenstown area.
-- Every project is quoted individually.
+- Most projects are quoted individually. There's also a fixed-price website package: a new site of up to five pages, or a redesign of an existing one, for $3,000 + GST. Extra work is $200 + GST an hour.
 
 Contact: lewin.a.f@gmail.com
 
@@ -15,6 +15,7 @@ Contact: lewin.a.f@gmail.com
 
 - [Home](https://lewinfox.com/): overview
 - [Services](https://lewinfox.com/services/): what I build
+- [Website package](https://lewinfox.com/services/website/): fixed-price website build or redesign, what's included and how it works
 - [Portfolio](https://lewinfox.com/portfolio/): apps I've built, including Cloudbase (a flight instrument for paragliders) and Needle (a car diagnostics app)
 - [Website portfolio](https://lewinfox.com/portfolio/websites/): websites I've built, including G-Rated Threads (an online shop for handmade crochet clothing)
 - [About](https://lewinfox.com/about/): background

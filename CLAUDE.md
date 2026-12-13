@@ -101,8 +101,11 @@ serve that and nothing else.
   plain, no jargon) and from specifics like being local and meeting in person.
   Never claim it outright ("I explain things in plain English") or spell out
   what the site already implies ("you deal with me directly").
-- I can also host and maintain what I build. Every project is quoted
-  individually; don't publish prices or rates.
+- I can also host and maintain what I build. Projects are quoted
+  individually; don't publish prices or rates, with one exception: the
+  fixed-price website package (`content/services/website.md`, $3,000 + GST, with
+  extra work at $200 + GST an hour). Keep that page, the link to it on
+  Services and `static/llms.txt` in step if the price or scope changes.
 - My background is in data engineering, but visitors are unlikely to be looking
   for that (it's mostly bought by larger firms), so data work is mentioned only
   as part of the wider offer, in small-business terms: spreadsheets, reporting.
