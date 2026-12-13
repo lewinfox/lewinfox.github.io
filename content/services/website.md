@@ -1,6 +1,6 @@
 +++
-title = "Websites for Queenstown businesses, $3,000 + GST"
-description = "A fixed-price website for small businesses in Queenstown, New Zealand: a new five-page site or a redesign of your existing one, for $3,000 + GST."
+title = "A new website for $3,000 + GST"
+description = "A fixed-price website build or redesign from a developer in Queenstown, New Zealand: a new site of up to five pages, or a redesign of your existing one, for $3,000 + GST."
 +++
 
 If your business needs a website, or the one you have is out of date, I can build you a new one
